@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "description": "Pretrained actor and saved fitted allocation profiles for simulation and inference.",
+  "gnn": {
+    "artifact": "models/gnn.pt",
+    "artifact_sha256": "66300698de8ac8959356ea0ed8066b3fec76d69fbe3d025edfea1b535834bb5b",
+    "source_checkpoint": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/checkpoints/best_eval.pt",
+    "source_checkpoint_sha256": "ae6fa7d9ac7de4845b60a1b7c716365c679df8bd6f770d77ca5967463845fe08",
+    "source_actor_key": "learner_state.actor_state_dict",
+    "model_type": "pretrained_actor",
+    "content_keys": [
+      "policy_config",
+      "actor_state_dict"
+    ],
+    "policy_config": {
+      "hidden_dim": 128,
+      "num_message_passing_layers": 2,
+      "local_hidden_dim": 64,
+      "score_hidden_dim": 64,
+      "temperature": 1,
+      "action_distribution": "softmax",
+      "dirichlet_alpha_floor": 0.001
+    }
+  },
+  "m1": {
+    "artifact": "models/m1.json",
+    "artifact_sha256": "3fc3b10b5b1a2e6d95ca18d22ce702ae95e1595213c3e9897d897e57487544e9",
+    "source_json": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile_summary.json",
+    "source_sha256": "5fe09a8a5c6b7e657e5331c6c4acc1ec36d496c4fe2cf032e868cc6a398a4d0f",
+    "source_pointer": "/policy_summary",
+    "resource_bin_count": 14,
+    "mixture_weight_order": [
+      "proportional",
+      "equal",
+      "self"
+    ],
+    "mechanism_data": "paper_data/m1_resource_conditioned",
+    "mechanism_figure": "Figure 6(c)"
+  },
+  "m2": {
+    "artifact": "models/m2.json",
+    "artifact_sha256": "41d911caf0afc3e8cb5bc2ac4e6a7e561ddc82ccc02a49797e695370a71c322e",
+    "source_json": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0421_rule_allocation_over_time_ba_degree_conditioned_discrete/analysis_summary.json",
+    "source_sha256": "c0bce2416ad7e3beb0e06d5986a803df8eb869b7d290692b9e65da6bced3524b",
+    "source_pointers": {
+      "profiles": "/adaptive_unitinv_equal_profile/bin_profiles",
+      "degree_bins": "/adaptive_unitinv_equal_profile/condition_spec/bins"
+    },
+    "resource_bin_counts": {
+      "Q1:2": 10,
+      "Q2:3": 12,
+      "Q3:4-6": 12,
+      "Q4:7-19": 12
+    },
+    "mixture_weight_order": [
+      "proportional",
+      "equal",
+      "self"
+    ],
+    "selection_ranges": {
+      "Q1:2": {
+        "min_degree": 0,
+        "max_degree": 2
+      },
+      "Q2:3": {
+        "min_degree": 3,
+        "max_degree": 3
+      },
+      "Q3:4-6": {
+        "min_degree": 4,
+        "max_degree": 6
+      },
+      "Q4:7-19": {
+        "min_degree": 7,
+        "max_degree": null
+      }
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "data_kind": "saved_m1_fitted_profile_and_diagnostics",
+  "description": "Saved M1 resource-bin weights, per-sender fitting references and diagnostics; no new training, fitting or simulation.",
+  "manuscript_figure": "Figure 6(c)",
+  "source_directory": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular",
+  "topology": "regular",
+  "graph_num_nodes": 20,
+  "graph_num_nodes_evidence": "The source diagnostic summaries record num_nodes=20. Resolving the saved graph selector with the original graph-spec helper returns num_nodes=20, regular_degree=4 and graph_seed=1180462011, matching the profile summary.",
+  "observed_sender_count": 20,
+  "regular_degree": 4,
+  "graph_seed": 1180462011,
+  "recorded_episodes": 10,
+  "steps_per_episode": 200,
+  "reference_row_count": 40000,
+  "reference_row_kind": "One sender at one episode/step; all episode=0..9, step=0..199 and sender=0..19 combinations are present.",
+  "resource_bin_count": 14,
+  "binned_profile_points": 14,
+  "weight_order": [
+    "proportional",
+    "equal",
+    "self"
+  ],
+  "resource_coordinate": "Use ego_resource_x for the saved profile points. It averages effective capped query resources; the raw ego_mean_resource column can exceed the tail cap.",
+  "tail_cap_resource": 443.18,
+  "model_match": {
+    "artifact": "models/m1.json",
+    "sha256": "3fc3b10b5b1a2e6d95ca18d22ce702ae95e1595213c3e9897d897e57487544e9",
+    "all_retained_policy_parameters_exactly_equal": true,
+    "csv_weight_max_abs_difference": 2.220446049250313e-16,
+    "csv_weight_note": "Original CSV weights are preserved; their difference from JSON parameters is at floating-point rounding precision."
+  },
+  "diagnostic_definitions": {
+    "condition": {
+      "primary_design": "X_s = [Proportional_s - Equal_s, Self_s - Equal_s]",
+      "primary_condition_definition": "kappa_2(X) = sigma_max(X) / sigma_min(X)",
+      "normal_matrix_condition_definition": "kappa_2(X.T @ X) = kappa_2(X)^2",
+      "secondary_full_design": "Z_s = [Proportional_s, Equal_s, Self_s] (ignores simplex constraint)",
+      "joint_design": "block diagonal design with one two-parameter block per resource bin"
+    },
+    "residual": {
+      "weight_source": "final Fig. 6(c) bin-average weights; no state-specific refitting",
+      "state_mae_definition": "mean_j(abs(A_RL_ij - A_M1_ij)) over valid receivers",
+      "rmse_definition": "sqrt(mean_s(mean_j((A_RL_ij - A_M1_ij)^2)))",
+      "std_convention": "population standard deviation of state-level MAE (ddof=0)"
+    }
+  },
+  "files": [
+    {
+      "file": "binned_unitinv_equal_profile.csv",
+      "source_file": "binned_unitinv_equal_profile.csv",
+      "sha256": "6534a9188a75880739bc25437e3484fc853b6bc9af310079357929a5072ad85f",
+      "source_sha256": "b0bad0473c1305757a76cfeb50b4c9d05fa7e1646e45a24f359c5c9ca1d91e1f",
+      "columns": [
+        "row_kind",
+        "order_index",
+        "ego_mean_resource",
+        "ego_mean_resource_effective",
+        "ego_resource_x",
+        "ego_resource_x_mode",
+        "ego_resource_normalizer",
+        "log_ego_mean_resource",
+        "weight_unit_investment",
+        "weight_equal",
+        "weight_self",
+        "bin_left",
+        "bin_right",
+        "sample_count",
+        "reference_fit_l1_mean"
+      ],
+      "rows": 14,
+      "copy_kind": "column_projection",
+      "removed_columns": [
+        "profile_source"
+      ],
+      "retained_cell_strings_unchanged": true,
+      "row_kinds": {
+        "reference_bin": 14
+      }
+    },
+    {
+      "file": "binned_unitinv_equal_profile_reference_rows.csv.gz",
+      "source_file": "binned_unitinv_equal_profile_reference_rows.csv",
+      "sha256": "f284e42baca3ae8dbdfa0e3c2413706386d07a298310be469ec238fcd8c1efae",
+      "source_sha256": "d1fb19834a9dfd1c580f8ef3c56ca7b98d1e375754d761b476e2c69a7c86bf36",
+      "columns": [
+        "episode",
+        "step",
+        "sender",
+        "sender_degree",
+        "sender_resource",
+        "sender_resource_norm",
+        "sender_strategy_norm",
+        "sender_x_actual",
+        "ego_mean_resource",
+        "sender_pool_grown",
+        "sender_pool_upperbound",
+        "pool_grown_over_upperbound",
+        "sender_pool_raw_norm",
+        "two_way_weight_unit_investment",
+        "two_way_weight_equal",
+        "two_way_fit_l1",
+        "three_way_weight_unit_investment",
+        "three_way_weight_equal",
+        "three_way_weight_self",
+        "three_way_fit_l1",
+        "self_allocation"
+      ],
+      "rows": 40000,
+      "compression": "gzip",
+      "uncompressed_sha256": "d1fb19834a9dfd1c580f8ef3c56ca7b98d1e375754d761b476e2c69a7c86bf36",
+      "copy_kind": "lossless_gzip"
+    },
+    {
+      "file": "binned_unitinv_equal_profile_summary.json",
+      "source_file": "binned_unitinv_equal_profile_summary.json",
+      "sha256": "cdd54912bad9f433d08dcf5761d8ecd18064403caba7acc2cfaac9be12416461",
+      "source_sha256": "5fe09a8a5c6b7e657e5331c6c4acc1ec36d496c4fe2cf032e868cc6a398a4d0f",
+      "copy_kind": "json_field_projection",
+      "source_pointer": "/policy_summary",
+      "retained_fields": [
+        "mode",
+        "bin_edges_resource",
+        "bin_weight_rows",
+        "tail_cap_mode",
+        "tail_cap_resource",
+        "tail_cap_soft_scale",
+        "ego_resource_x_mode",
+        "ego_resource_normalizer"
+      ]
+    },
+    {
+      "file": "binned_unitinv_equal_profile_fit_metrics.csv",
+      "source_file": "binned_unitinv_equal_profile_fit_metrics.csv",
+      "sha256": "dc0a3e288c497d9d2c6bf1c3df599e191bb104aa428b0732dadd6f4db8e701c3",
+      "source_sha256": "dc0a3e288c497d9d2c6bf1c3df599e191bb104aa428b0732dadd6f4db8e701c3",
+      "columns": [
+        "fit_status",
+        "reference_row_count",
+        "fit_row_count",
+        "prepared_row_count",
+        "adaptive_ego_resource_profile_mode",
+        "adaptive_ego_resource_bin_count",
+        "ego_resource_x_mode",
+        "ego_resource_normalizer",
+        "tail_cap_mode",
+        "tail_cap_resource",
+        "tail_cap_soft_scale",
+        "weight_simplex_l1_mean",
+        "reference_row_fit_l1_mean"
+      ],
+      "rows": 1,
+      "copy_kind": "byte_exact_copy"
+    },
+    {
+      "file": "binned_unitinv_equal_profile_fit_metrics.json",
+      "source_file": "binned_unitinv_equal_profile_fit_metrics.json",
+      "sha256": "957ddd9121a167f79ca1649dec9b57b45a64fb884793f458800493d8b944c40f",
+      "source_sha256": "957ddd9121a167f79ca1649dec9b57b45a64fb884793f458800493d8b944c40f",
+      "copy_kind": "byte_exact_copy"
+    },
+    {
+      "file": "binned_m1_condition_number_by_bin.csv",
+      "source_file": "binned_m1_condition_number_by_bin.csv",
+      "sha256": "cb6a702a139aaf8498179f093df2587f7574a9180d95be7da987911535e7c516",
+      "source_sha256": "cb6a702a139aaf8498179f093df2587f7574a9180d95be7da987911535e7c516",
+      "columns": [
+        "row_kind",
+        "bin_index",
+        "bin_left",
+        "bin_right",
+        "state_count",
+        "receiver_observation_count",
+        "reduced_rank",
+        "reduced_sigma_max",
+        "reduced_sigma_min",
+        "reduced_condition_number_x",
+        "reduced_condition_number_xtx",
+        "prop_minus_equal_norm",
+        "self_minus_equal_norm",
+        "reduced_column_cosine",
+        "full_rank",
+        "full_sigma_max",
+        "full_sigma_min",
+        "full_condition_number_x",
+        "full_condition_number_xtx"
+      ],
+      "rows": 16,
+      "copy_kind": "byte_exact_copy",
+      "row_kinds": {
+        "bin": 14,
+        "pooled_shared_weights": 1,
+        "joint_14_bin_block_design": 1
+      }
+    },
+    {
+      "file": "binned_m1_reconstruction_residual_by_bin.csv",
+      "source_file": "binned_m1_reconstruction_residual_by_bin.csv",
+      "sha256": "6aa752370a2533aea6a383d62824f70103ddfff3321389c386b9c59ec95d81e7",
+      "source_sha256": "6aa752370a2533aea6a383d62824f70103ddfff3321389c386b9c59ec95d81e7",
+      "columns": [
+        "row_kind",
+        "bin_index",
+        "bin_left",
+        "bin_right",
+        "n",
+        "w_prop",
+        "w_equal",
+        "w_self",
+        "ego_mean_resource_raw_mean",
+        "ego_mean_resource_effective_mean",
+        "mae_mean",
+        "mae_std",
+        "mae_sem",
+        "rmse",
+        "mae_min",
+        "mae_max"
+      ],
+      "rows": 15,
+      "copy_kind": "byte_exact_copy",
+      "row_kinds": {
+        "bin": 14,
+        "overall": 1
+      }
+    }
+  ]
+}

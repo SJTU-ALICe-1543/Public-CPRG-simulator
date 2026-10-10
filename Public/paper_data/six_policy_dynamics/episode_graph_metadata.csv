@@ -1,0 +1,9 @@
+topology,topology_label,episode,graph_seed,episode_seed,graph_num_nodes,regular_degree,er_target_mean_degree,ws_degree,ws_rewiring_prob,ba_attachments_per_new_node
+regular,Regular,0,3055,42,50,4,4.0,4,0.1,2
+regular,Regular,1,3056,43,50,4,4.0,4,0.1,2
+scale_free,BA,0,5698,42,50,4,4.0,4,0.1,2
+scale_free,BA,1,5699,43,50,4,4.0,4,0.1,2
+erdos_renyi,ER,0,7221,42,50,4,4.0,4,0.1,2
+erdos_renyi,ER,1,7222,43,50,4,4.0,4,0.1,2
+small_world,WS,0,7135,42,50,4,4.0,4,0.1,2
+small_world,WS,1,7136,43,50,4,4.0,4,0.1,2

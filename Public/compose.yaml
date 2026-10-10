@@ -1,0 +1,11 @@
+services:
+  spgg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: spgg-public:local
+    init: true
+    volumes:
+      - type: bind
+        source: ./results
+        target: /app/results
