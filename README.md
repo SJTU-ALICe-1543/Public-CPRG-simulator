@@ -1,32 +1,26 @@
-# Public SPGG simulator
+# SPGG 论文数据与绘图
 
-Includes the SPGG environment, a pretrained RL-Agent, and M1, M2, Proportional, Equal and Interpolation policies for inference, short simulations and plotting saved data.
+[English](README_EN.md)
 
-Docker: start Docker Desktop with Linux containers on Windows, then run from `Public/`:
+包含论文 Fig. 8 的保存曲线数据、M1/M2 分箱权重与参考数据，以及读取这些数据生成 PNG/PDF 的绘图脚本。
+
+Python 3.10+，在本目录执行：
+
+```bash
+python -m pip install -r requirements.txt
+python plot_paper_figures.py --figure all
+```
+
+单独绘图可选：`published-dynamics`、`m1`、`m2`。图片输出到 `results/paper_figures/`。
+
+Windows 一键执行 `run.bat --install`；Linux/macOS 执行 `bash run.sh --install`。后续可省略 `--install`。
+
+使用 Docker Desktop（Linux 容器）：
 
 ```bash
 docker compose up --build
-docker compose run --rm spgg --policy m2 --topology ba --steps 10
 ```
 
-The default runs six policies on four topologies for five steps. Results are saved to the host `results/` folder. Plot saved M1 data with `docker compose run --rm --entrypoint python spgg plot_paper_figures.py --figure m1`.
+结果同样保存在本机 `results/`。单独绘图示例：`docker compose run --rm spgg --figure m1`。
 
-For Python 3.10+, run from `Public/`:
-
-Quick start: `bash run.sh --install` on Linux, macOS or Git Bash; `run.bat --install` on Windows. Omit `--install` on later runs. The default runs all six policies on four topologies for five steps.
-
-```bash
-python -m pip install -r requirements.txt -r requirements-plot.txt
-python simulate.py --policy all --steps 5
-python simulate.py --policy m2 --topology ba --steps 10
-python plot_paper_figures.py --figure published-dynamics
-python plot_paper_figures.py --figure m1
-```
-
-Policies: `agent`, `m1`, `m2`, `proportional`, `equal`, `interpolation`, `all`.
-Topologies: `regular`, `ba`, `er`, `ws`, `all`.
-
-Defaults: CPU, 50 nodes. Settings: [environment.json](environment.json). Simulations save data to `results/` without plotting.
-Interpolation uses raw pools and local theoretical capacities, with exponent `k=13`.
-
-Each saved Figure 8 curve is the mean of 50 runs. The M1 mechanism plot uses saved resource-bin weights and reference points. Independent simulations differ numerically from the original figure and are not claimed to reproduce the full same published experiments.
+数据见 `paper_data/`，保存图件见 `paper_figures/`。Fig. 8 源表记录每条曲线平均 10 次运行，数据说明与校验值见 [manifest.json](paper_data/manifest.json)。

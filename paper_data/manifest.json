@@ -1,0 +1,187 @@
+{
+  "schema_version": 3,
+  "description": "Saved Figure 8 curves, M1/M2 fitted profile data and plotting references.",
+  "manuscript": {
+    "file": "GNN_RL_ComplexNet_1008__Without_author_detailed_-3.pdf",
+    "sha256": "8cc9d0f22575bc45af04973ef5d3b14334fd2afe533f2020aa433e531da5b878",
+    "included_in_release": false,
+    "figure_references": [
+      "Figure 6(c): M1 profile",
+      "Figure 7(d-g): M2 profiles",
+      "Figure 8: six-policy dynamics"
+    ]
+  },
+  "files": [
+    {
+      "file": "m2_degree_conditioned/degree_conditioned_profile.csv",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0421_rule_allocation_over_time_ba_degree_conditioned_discrete/degree_conditioned_profile.csv",
+      "data_kind": "saved_fitted_profile_and_reference_points",
+      "sha256": "4adb3328503ad950aa0903ff7bb0e37eb478aefdc5dcfbcfa030c44a8c1c7585",
+      "rows": 1088
+    },
+    {
+      "file": "published_dynamics/policy_rollout_step_metrics.csv.gz",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0823_20000_sixpolicy_dynamics_grid/policy_rollout_step_metrics.csv",
+      "data_kind": "saved_published_plot_data",
+      "compression": "gzip",
+      "sha256": "64a790191b73968ac4ca0eba70ad58363a4f469bdbf42c79c7bda2e7b0ef1530",
+      "uncompressed_sha256": "e266f58f9621874effc9697642cae1e13d1f7cb102f315f4b5c07e567af67717",
+      "rows": 480000
+    },
+    {
+      "file": "m1_resource_conditioned/binned_m1_condition_number_by_bin.csv",
+      "sha256": "cb6a702a139aaf8498179f093df2587f7574a9180d95be7da987911535e7c516",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_m1_condition_number_by_bin.csv",
+      "source_sha256": "cb6a702a139aaf8498179f093df2587f7574a9180d95be7da987911535e7c516",
+      "rows": 16
+    },
+    {
+      "file": "m1_resource_conditioned/binned_m1_reconstruction_residual_by_bin.csv",
+      "sha256": "6aa752370a2533aea6a383d62824f70103ddfff3321389c386b9c59ec95d81e7",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_m1_reconstruction_residual_by_bin.csv",
+      "source_sha256": "6aa752370a2533aea6a383d62824f70103ddfff3321389c386b9c59ec95d81e7",
+      "rows": 15
+    },
+    {
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile.csv",
+      "sha256": "6534a9188a75880739bc25437e3484fc853b6bc9af310079357929a5072ad85f",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile.csv",
+      "source_sha256": "b0bad0473c1305757a76cfeb50b4c9d05fa7e1646e45a24f359c5c9ca1d91e1f",
+      "rows": 14,
+      "transform": "The workspace-path profile_source column is omitted; all other field strings and numerical values are retained."
+    },
+    {
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile_fit_metrics.csv",
+      "sha256": "dc0a3e288c497d9d2c6bf1c3df599e191bb104aa428b0732dadd6f4db8e701c3",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile_fit_metrics.csv",
+      "source_sha256": "dc0a3e288c497d9d2c6bf1c3df599e191bb104aa428b0732dadd6f4db8e701c3",
+      "rows": 1
+    },
+    {
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile_fit_metrics.json",
+      "sha256": "957ddd9121a167f79ca1649dec9b57b45a64fb884793f458800493d8b944c40f",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile_fit_metrics.json",
+      "source_sha256": "957ddd9121a167f79ca1649dec9b57b45a64fb884793f458800493d8b944c40f",
+      "format": "json"
+    },
+    {
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile_reference_rows.csv.gz",
+      "sha256": "f284e42baca3ae8dbdfa0e3c2413706386d07a298310be469ec238fcd8c1efae",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile_reference_rows.csv",
+      "source_sha256": "d1fb19834a9dfd1c580f8ef3c56ca7b98d1e375754d761b476e2c69a7c86bf36",
+      "rows": 40000,
+      "compression": "gzip",
+      "uncompressed_sha256": "d1fb19834a9dfd1c580f8ef3c56ca7b98d1e375754d761b476e2c69a7c86bf36"
+    },
+    {
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile_summary.json",
+      "sha256": "cdd54912bad9f433d08dcf5761d8ecd18064403caba7acc2cfaac9be12416461",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0429_binned_three_way_profile/regular/binned_unitinv_equal_profile_summary.json",
+      "source_sha256": "5fe09a8a5c6b7e657e5331c6c4acc1ec36d496c4fe2cf032e868cc6a398a4d0f",
+      "format": "json",
+      "transform": "Saved profile fields extracted from /policy_summary for plotting resource-bin edges and weights."
+    },
+    {
+      "file": "m1_resource_conditioned/metadata.json",
+      "sha256": "af2e45d6227d5afca46c2b45ea3bc96fb0edd140db7f14d729c574b0551794cb",
+      "data_kind": "saved_m1_mechanism_data",
+      "source": "Mechanism metadata exported from the saved 0429 M1 artifacts.",
+      "format": "json"
+    },
+    {
+      "file": "m2_degree_conditioned/degree_conditioned_profile_summary.json",
+      "sha256": "9c70e77839668027530e4a1d2f28de3882f43885f5fd318888d16bc9d0f8001b",
+      "format": "json",
+      "data_kind": "saved_m2_profile_edges_and_weights",
+      "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0421_rule_allocation_over_time_ba_degree_conditioned_discrete/analysis_summary.json",
+      "source_sha256": "c0bce2416ad7e3beb0e06d5986a803df8eb869b7d290692b9e65da6bced3524b",
+      "source_pointer": "/adaptive_unitinv_equal_profile/bin_profiles",
+      "transform": "For each degree-group profile, retain bin_edges_resource, bin_weight_rows and tail_cap_resource; numeric values are unchanged.",
+      "degree_group_count": 4
+    }
+  ],
+  "figures": {
+    "m2_degree_conditioned": {
+      "data_kind": "saved_fitted_profile_and_reference_points",
+      "manuscript_figure": "Figure 7(d-g)",
+      "file": "m2_degree_conditioned/degree_conditioned_profile.csv",
+      "reference_points": 64,
+      "fitted_curve_points": 1024,
+      "profile": "m2_degree_conditioned/degree_conditioned_profile_summary.json"
+    },
+    "published_dynamics": {
+      "data_kind": "saved_published_plot_data",
+      "manuscript_figure": "Figure 8",
+      "manuscript_page": 19,
+      "file": "published_dynamics/policy_rollout_step_metrics.csv.gz",
+      "updates_per_episode": 20000,
+      "step_range": [
+        0,
+        19999
+      ],
+      "policy_count": 6,
+      "topology_count": 4,
+      "recorded_episodes": 10,
+      "manuscript_reported_runs": 50,
+      "values": "Original saved plot-table values, copied with lossless gzip compression.",
+      "seed_note": "The averaged source table does not contain per-run graph or reset seeds.",
+      "original_figures": {
+        "pdf": {
+          "file": "paper_figures/figure8_original.pdf",
+          "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0823_20000_sixpolicy_dynamics_grid/five_policy_dynamics_grid_PLOT.pdf",
+          "sha256": "26aebafb431ff48275df257fe22f5bb275f54428a0396fc21f4056ff408b7a18"
+        },
+        "png": {
+          "file": "paper_figures/figure8_original.png",
+          "source": "outputs/Pool_dynamic/0409_spgg_GNN_50Nodes_200length_Fermi_FixedTopology_StagedTeacher/0823_20000_sixpolicy_dynamics_grid/five_policy_dynamics_grid_PLOT.png",
+          "sha256": "2b82ca90f32744939f4028e6fb44519f8570967ddfcce1330f143d7fb1fc5f9e"
+        }
+      },
+      "state_timing": "Original table index t: resources, grown pools and allocation diagnostics use the pre-update state; cooperation, Gini and reward use the transition to the next state. The archived values are preserved without shifting columns.",
+      "aggregation": {
+        "statistic": "arithmetic mean at each recorded table index",
+        "unit": "recorded episode",
+        "episodes_per_policy_topology": 10
+      }
+    },
+    "m1_resource_conditioned": {
+      "data_kind": "saved_fitted_profile_and_reference_points",
+      "manuscript_figure": "Figure 6(c)",
+      "file": "m1_resource_conditioned/binned_unitinv_equal_profile.csv",
+      "mechanism_metadata": "m1_resource_conditioned/metadata.json",
+      "reference_points": 14,
+      "resource_bin_count": 14,
+      "reference_state_sender_rows": 40000,
+      "mixture_weight_order": [
+        "proportional",
+        "equal",
+        "self"
+      ],
+      "plot_resource_coordinate": "Saved ego_resource_x, including the original hard-cap transformation.",
+      "generation_command": "python plot_paper_figures.py --figure m1",
+      "values": "Saved weights and references; no new training or fitting.",
+      "profile": "m1_resource_conditioned/binned_unitinv_equal_profile_summary.json",
+      "profile_pointer": "/policy_summary"
+    }
+  },
+  "release_scope": "saved_data_and_plotting_only",
+  "plotting": {
+    "script": "plot_paper_figures.py",
+    "command": "python plot_paper_figures.py --figure all",
+    "dependencies": [
+      "numpy",
+      "matplotlib"
+    ],
+    "output_formats": [
+      "png",
+      "pdf"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Versions used for the saved-data plotting checks.
+numpy==2.4.4
+matplotlib==3.10.8
