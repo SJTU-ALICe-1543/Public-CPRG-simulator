@@ -1,4 +1,0 @@
-# Versions used by the public simulation checks.
-numpy==2.4.4
-torch==2.11.0
-matplotlib==3.10.8

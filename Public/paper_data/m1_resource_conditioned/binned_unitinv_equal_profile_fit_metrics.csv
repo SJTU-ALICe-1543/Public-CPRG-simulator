@@ -1,2 +1,0 @@
-fit_status,reference_row_count,fit_row_count,prepared_row_count,adaptive_ego_resource_profile_mode,adaptive_ego_resource_bin_count,ego_resource_x_mode,ego_resource_normalizer,tail_cap_mode,tail_cap_resource,tail_cap_soft_scale,weight_simplex_l1_mean,reference_row_fit_l1_mean
-agent_rollout_binned_3way,40000,40000,40000,discrete,14,absolute,,hard,443.18,0.25,0.14333951509673565,0.0019544150951902803
